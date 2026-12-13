@@ -40,12 +40,16 @@ export class Input {
   restart(){
     this.enabled=false;this.duo=false;this.panel=null;this.reset()
   }
+  resetStick(){
+    this.stick=null
+    this.padVec={x:0,s:0}
+    if(this.thumb)this.thumb.style.transform=''
+    if(this.pad){this.pad.style.transform='';this.pad.classList.remove('moving')}
+  }
   reset(){
     this.held.clear();this.pending=[axes(),axes()]
-    this.stick=null
-    if(this.thumb)this.thumb.style.transform=''
-    if(this.pad){this.pad.style.left='';this.pad.style.top='';this.pad.classList.remove('moving')}
-    this.padVec={x:0,s:0};this.activeButtons=new Map()
+    this.resetStick()
+    this.activeButtons=new Map()
     this.panel?.querySelectorAll('.pressing').forEach(n=>n.classList.remove('pressing'))
   }
   pulse(which,what){if(this.enabled)this.pending[which][what]=true}
@@ -54,33 +58,32 @@ export class Input {
     this.refresh()
     const zone=panel.querySelector('.movezone'),thumb=this.thumb=panel.querySelector('.thumb'),pad=this.pad=panel.querySelector('.pad')
     if(!zone)return
+    const centerPad=(x,y)=>{
+      this.ox=x;this.oy=y
+      pad.style.transform='translate('+x+'px,'+y+'px) translate(-50%,-50%)'
+    }
     const steering=e=>{
       if(!this.enabled||this.stick!==e.pointerId)return
       e.preventDefault()
       const dx=e.clientX-this.ox,dy=e.clientY-this.oy,
         m=Math.max(1,Math.hypot(dx,dy)),r=this.radius,
         gain=Math.min(1,Math.max(0,(m/r-.065)*1.17))
+      // Shift only the excess distance so the finger stays on the rim.
+      if(m>r)centerPad(e.clientX-dx/m*r,e.clientY-dy/m*r)
       this.padVec={x:dx/m*gain,s:-dy/m*gain}
       thumb.style.transform='translate('+dx/m*gain*r+'px,'+dy/m*gain*r+'px)'
     }
     zone.onpointerdown=e=>{
       if(!this.enabled||this.stick!==null)return
-      const b=pad.getBoundingClientRect()
-      this.radius=b.width*.355
-      let x=b.x+b.width/2,y=b.y+b.height/2
-      if(Math.hypot(e.clientX-x,e.clientY-y)>b.width*.62){
-        x=Math.max(b.width*.49,Math.min(innerWidth*.5,e.clientX))
-        y=Math.min(innerHeight-b.height*.45,Math.max(b.height*.5,e.clientY))
-        pad.style.left=x-b.width*.5+'px';pad.style.top=y-b.height*.5+'px'
-      }
-      this.ox=x;this.oy=y;this.stick=e.pointerId
+      this.radius=pad.getBoundingClientRect().width*.355
+      this.stick=e.pointerId
+      centerPad(e.clientX,e.clientY)
       pad.classList.add('moving')
       zone.setPointerCapture(e.pointerId);steering(e)
     }
     zone.onpointermove=steering
     zone.onpointercancel=zone.onlostpointercapture=zone.onpointerup=e=>{
-      if(this.stick!==e.pointerId)return
-      this.stick=null;this.padVec=axes();thumb.style.transform='';pad.style.left='';pad.style.top='';pad.classList.remove('moving')
+      if(this.stick===e.pointerId)this.resetStick()
     }
     panel.querySelectorAll('[data-act]').forEach(el=>{
       el.onpointerdown=e=>{

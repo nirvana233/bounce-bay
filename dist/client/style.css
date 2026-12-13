@@ -181,7 +181,7 @@ kbd{white-space:nowrap;font:inherit;font-size:1.11em;display:inline-block;color:
 .is-touch .pad{z-index:2;left:calc(var(--wa) + 7%);bottom:calc(7% + var(--sa));width:8.68em;aspect-ratio:1;border-radius:50%;border:.2em solid #fdffffc2;background:radial-gradient(circle,#448ce736,#0d3c8294);box-shadow:inset 0 0 0 .39em #f1fcff42,0 .29em .5em #104a8e5e;pointer-events:none}
 .pad:before,.pad:after{content:'';position:absolute;left:48%;top:11%;width:4%;height:78%;background:linear-gradient(white 0 7%,transparent 7% 93%,white 93%);opacity:.91;border-radius:1em}
 .pad:before{transform:rotate(90deg)}
-.pad.moving{border-color:#fff}
+.is-touch .pad.moving{left:0;top:0;bottom:auto;border-color:#fff}
 .thumb{display:block;position:absolute;inset:28%;border:.17em solid #fff;background:radial-gradient(circle at 23% 10%,#fff,#d6f8ff);box-shadow:inset 0 -.37em .12em #8bceff,0 .27em .32em #0c327980;border-radius:50%;z-index:1}
 .is-touch .movezone{inset:22% 48% 0 0;pointer-events:auto}
 .is-touch .actions{bottom:calc(8.1% + var(--sa));gap:1.07em;right:calc(var(--ea) + 4.64%)}
