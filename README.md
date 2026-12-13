@@ -1,6 +1,6 @@
 # 蹦蹦岛 · Bounce Bay
 
-[**在线开跑**](https://bounce-bay-party.nirvana23333.chatgpt.site/)　·　[挑战 29.81 秒的影子](https://bounce-bay-party.nirvana23333.chatgpt.site/#bb1.AAAAAAcG_Y_ZBu9u3zDvTI_SHY_ZGd8I3wbvvwHvWd8D3zHp3wDfVY_gCo_ZFO_KAd8I7zbfPN8t2e8zj9IUj9kW3w_fJuvfNxlUUfY)　·　[操作指南](#操作)　·　[本地构建](#运行和构建)
+[**在线开跑**](https://bounce-bay-party.nirvana23333.chatgpt.site/)　·　[挑战 29.81 秒的影子](https://bounce-bay-party.nirvana23333.chatgpt.site/#bb1.AAAAAAcG_Y_ZBu9u3zDvTI_SHY_ZGd8I3wbvvwHvWd8D3zHp3wDfVY_gCo_ZFO_KAd8I7zbfPN8t2e8zj9IUj9kW3w_fJuvfNxlUUfY)　·　[视频下载](#录屏和下载)　·　[操作指南](#操作)　·　[本地构建](#运行和构建)
 
 [![蹦蹦岛实录剪辑，点击进入游戏](docs/preview.gif)](https://bounce-bay-party.nirvana23333.chatgpt.site/)
 
@@ -41,6 +41,31 @@
 本机记录包括昵称、星币、装扮、经验、战绩与最佳跑法，保存在当前浏览器。清除网站数据会清除进度。影子链接只携带关卡、装扮、种子、帧数、输入和校验值。好友的浏览器会重新模拟整场并校验结果。不会将玩家昵称写入挑战链接。
 
 好友房开赛时由服务器给出统一的出发时间和地图种子。本机模拟移动和机关，网络同步其他玩家的位置和冲线时间。好友之间可穿过彼此，比赛中打开菜单仍会计时。房间只同步玩家编号、装扮、状态和成绩，不上传昵称。服务器记录是临时的，房间最长存活 20 分钟。到期后不可加入，后续请求会分批清理过期记录。请只把邀请链接分享给想邀请的人。等待时误刷新，可在原标签页点“返回房间”恢复席位。结算后房主点“再比一局”选择下一条赛道并发出邀请，其他人保留成绩页即可接收。超过 60 秒可手动查看邀请。只有点了“加入下一局”的人会占用新房名额，已离开成绩页的人也能用新邀请码加入。房间状态与成绩用于朋友间的休闲比赛，服务器没有对每条路线做完整的物理回放。
+
+## 录屏和下载
+
+| 视频与文件 | 内容 | 下载 |
+| --- | --- | ---: |
+| [横版宣传片](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-36s-1080p60.mp4) | 36 秒 · 1920 × 1080 · 60 fps | [↓ 83.6 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-36s-1080p60.mp4) |
+| [竖版宣传片](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-18s-1080p60.mp4) | 18 秒 · 1080 × 1920 · 60 fps | [↓ 40.1 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-18s-1080p60.mp4) |
+| [好友篇](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-Friends-15s.mp4) | 15 秒 · 1920 × 1080 · 好友房、同屏双人、影子挑战 | [↓ 33.9 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-Friends-15s.mp4) |
+| [完整单局](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-FullRace.mp4) | 39.8 秒 · 从倒数到结算的连续游戏画面 | [↓ 69.8 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-FullRace.mp4) |
+| [3D 原声录屏](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-Live-3D.mp4) | 晴浪冲刺 · 29.81 秒完赛 · 960 × 540 | [↓ 26.2 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-Live-3D.mp4) |
+| [兼容版原声录屏](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-Live-Lite.mp4) | 晴浪冲刺 · 29.78 秒完赛 · 1280 × 720 | [↓ 43.8 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-Live-Lite.mp4) |
+| [离线 H5](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay.html) | 下载后用浏览器打开，支持本地玩法与横竖两条预告 | [↓ 34.8 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay.html) |
+| [宣传素材包](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-Media.zip) | 含三支轻量预告、海报、游戏截图、挑战卡和文案 | [↓ 45.4 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-Media.zip) |
+| [影子挑战卡](https://github.com/nirvana233/bounce-bay/blob/media/BounceBay-Challenges.pdf) | PDF 共 3 页，点击第 3 页二维码可挑战录屏中的路线 | [↓ 5.2 MB](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/BounceBay-Challenges.pdf) |
+
+[校验清单](https://github.com/nirvana233/bounce-bay/raw/refs/heads/media/SHA256SUMS.txt) · [更多录制说明](https://github.com/nirvana233/bounce-bay/tree/media#录制说明)
+
+原声录屏保留浏览器实际运行时的画面和声音。角色由脚本操作，宣传片经过剪辑和配乐。好友篇用本地服务演示四人同场。视频的帧率仅表示文件规格。
+
+只需要项目源码和运行资源时，可执行以下命令跳过独立的高清媒体分支。
+
+```sh
+git clone --branch main --single-branch https://github.com/nirvana233/bounce-bay.git
+cd bounce-bay
+```
 
 ## 运行和构建
 
