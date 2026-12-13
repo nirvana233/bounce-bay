@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+*.log
+*.tar
+*.zip
+.DS_Store
+BounceBay.html
+.env*
+.dev.vars*
+
+# Local project and deployment configuration
+.openai/

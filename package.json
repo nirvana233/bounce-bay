@@ -1,0 +1,14 @@
+{
+  "name": "bounce-bay",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node test.mjs && node server-test.mjs && node room-test.mjs && node landing-test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.8",
+    "qrcode-generator": "2.0.4",
+    "three": "0.178.0"
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN" data-rooms="yes">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta property="og:title" content="蹦蹦岛 · Bounce Bay"><meta property="og:image" content="https://bounce-bay-party.nirvana23333.chatgpt.site/assets/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:description" content="跳过断桥，翻滚冲刺，在极光下抢下最后一枚星币。手机、电脑打开即玩。">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#37cffa">
+<meta name="description" content="欢迎来到蹦蹦岛！操控小动物飞跃海岛，在晴空、晚霞与极光中冲线夺冠。支持手机和电脑。">
+<title>蹦蹦岛 · Bounce Bay</title>
+<link rel="icon" href="assets/crown.webp">
+<link rel="preload" as="image" href="assets/bay.webp">
+<link rel="preload" href="lib/sc.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="lib/lilita.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="game.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:fixed" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+ <defs>
+ <filter id="sticker" x="-50%" y="-50%" width="200%" height="200%">
+  <feMorphology operator="dilate" radius="2.4" in="SourceAlpha" result="thick"/>
+  <feFlood flood-color="#fff"/><feComposite in2="thick" operator="in" result="border"/>
+  <feMerge><feMergeNode in="border"/><feMergeNode in="SourceGraphic"/></feMerge>
+ </filter>
+ </defs>
+</svg>
+<div id="game">
+ <div id="bay"></div>
+ <canvas id="screen" aria-label="蹦蹦岛 3D 游戏画面"></canvas>
+ <div id="sparkles"></div>
+ <main id="lobby">
+  <h1 id="logo"><img src="assets/logo.webp" draggable="false" alt="蹦蹦岛 BOUNCE BAY"></h1>
+  <div class="headbar">
+   <button class="profile" data-do="profile" aria-label="个人资料">
+    <span class="portrait"><img id="avatar" src="assets/face0.webp" alt=""></span>
+    <span class="identity"><span><span id="name">海盐布丁</span><i data-icon="pencil"></i></span>
+    <span class="level"><b id="level">Lv. 1</b><span class="xp"><i id="xp"></i></span></span></span>
+   </button>
+   <div class="rightBar">
+    <button class="count" data-do="closet" aria-label="星币和衣橱"><img src="assets/coin.webp" alt=""><b id="money">120</b><i data-icon="plus"></i></button>
+    <button class="count crown" data-do="records" aria-label="夺冠次数"><img src="assets/crown.webp" alt=""><b id="crowns">0</b></button>
+    <button class="circle" data-do="audio" id="audio" aria-label="切换声音"><i data-icon="sound"></i></button>
+    <button class="circle" data-do="settings" aria-label="设置"><i data-icon="gear"></i></button>
+   </div>
+  </div>
+  <nav id="rail" aria-label="岛上活动">
+   <button data-do="closet"><img src="assets/shirt.webp" alt=""><span>衣橱</span></button>
+   <button data-do="records"><img src="assets/cup.webp" alt=""><span>战绩</span></button>
+   <button data-do="guide"><img src="assets/guide.webp" alt=""><span>玩法</span></button>
+  </nav>
+  <button id="friendBtn" hidden data-do="room:show" aria-label="创建或加入好友房">
+    <i><img src="assets/face1.webp" alt=""><img src="assets/face0.webp" alt=""></i>
+    <span class="stroked">好友房</span>
+  </button>
+  <button id="pet" data-do="pet" aria-label="和小伙伴互动，拖动可以旋转"></button>
+  <button class="trailer" data-do="trailer" aria-label="播放实机预告">
+   <span class="pv"><i data-icon="play"></i></span>
+   <span class="pvtext">实机预告</span>
+  </button>
+  <div id="launch">
+   <button class="mode" data-do="mode">
+    <img src="assets/flags.webp" id="modeIcon" alt="">
+    <span><strong id="modeTitle">经典派对</strong><small id="modeDesc">12 人 · 3 轮淘汰</small></span>
+    <i data-icon="swap"></i>
+   </button>
+   <button id="start" data-do="start" class="gold"><span>开始派对</span><i class="bling"></i><i class="bling"></i></button>
+  </div>
+ </main>
+ <section id="hud" hidden></section>
+ <section id="overlay" hidden></section>
+ <div id="toast" role="status"></div>
+ <div id="curtain" hidden><img src="assets/logo.webp" alt="蹦蹦岛"></div>
+ <noscript>开启浏览器 JavaScript 后即可登岛。</noscript>
+</div>
+</body>
+</html>
